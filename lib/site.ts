@@ -8,10 +8,10 @@ export const SITE = {
   phoneHref: 'tel:+491773960199',
   email: 'info@bergstone-keramiksan.de',
   address: 'Notwendestraße 2, 67071 Ludwigshafen',
-  maps: 'https://www.google.com/maps/search/?api=1&query=Notwendestra%C3%9Fe%202%2C%2067071%20Ludwigshafen',
-  instagram: 'https://www.instagram.com/keramik.san/',
+  maps: 'https://maps.app.goo.gl/MGnC1pNELj8DDsUM8',
+  instagram: 'https://www.instagram.com/bergstone.keramik.san/',
   // Google Maps finds the business at this address and opens its reviews
-  googleReviews: 'https://www.google.com/maps/search/?api=1&query=Keramiksan%2C%20Notwendestra%C3%9Fe%202%2C%2067071%20Ludwigshafen',
+  googleReviews: 'https://maps.app.goo.gl/MGnC1pNELj8DDsUM8',
   facebook: 'https://www.facebook.com/Keramiksan',
   tiktok: 'https://www.tiktok.com/@keramik.san',
 };

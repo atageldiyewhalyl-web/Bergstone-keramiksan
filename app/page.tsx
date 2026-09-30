@@ -91,12 +91,14 @@ export default async function Home() {
     <main id="main">
       {/* 1 · Hero: the consultation area (generated from the tour), copy on the left; the button swaps it for the live 360° tour, starting at the entrance */}
       <HeroTour alt={t('hero.alt')}>
-        <ul className="hero__tags">{lines(t('hero.tags')).map((tag) => <li key={tag}>{tag}</li>)}</ul>
         <HeroTitle>{t('hero.title')}</HeroTitle>
         <p className="hero__text">{t('hero.text')}</p>
         <div className="hero__actions">
           <WaLink topic="consult" className="btn btn--gold"><span>{t('hero.cta1')}</span></WaLink>
-          <TourButton className="btn btn--light"><span>{t('hero.cta360')}</span></TourButton>
+          <TourButton className="btn hero__tour-cta">
+            <span className="hero__tour-icon" aria-hidden="true"><Icon name="360" /></span>
+            <span>{t('hero.cta360')}</span>
+          </TourButton>
         </div>
       </HeroTour>
 
@@ -230,25 +232,26 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Catalogues: text and button on the left, a fanned stack of covers on the right */}
-      <section className="section section--soft catalog-band" aria-labelledby="catalogs-title">
-        <Reveal kind="media" className="container catalog-band__inner">
+      {/* Catalogues: all four covers form the backdrop for one clear route to the downloads page */}
+      <section className="catalog-band" aria-labelledby="catalogs-title">
+        <div className="catalog-backdrop" aria-hidden="true">
+          <div className="catalog-backdrop__track">
+            {[...CATALOGS, ...CATALOGS].map((catalog, i) => (
+              <img key={`${catalog.id}-${i}`} src={catalog.cover} alt="" width={298} height={432} loading="lazy" />
+            ))}
+          </div>
+        </div>
+        <Reveal kind="fade" className="container catalog-band__inner">
           <div className="catalog-band__text">
-            <p className="eyebrow"><span>Downloads</span></p>
             <SplitHeading className="h2" id="catalogs-title">{t('catalogs.home.title')}</SplitHeading>
             <p>{t('catalogs.home.text')}</p>
-            <Link className="btn btn--dark btn--arrow" href="/kataloge"><Icon name="download" /><span>{t('catalogs.home.cta')}</span></Link>
+            <Link className="btn btn--dark btn--arrow" href="/kataloge"><span>{t('catalogs.home.cta')}</span><Icon name="arrow" /></Link>
           </div>
-          <Link className="catalog-stack" href="/kataloge" tabIndex={-1} aria-hidden="true">
-            {CATALOGS.map((catalog, i) => (
-              <img key={catalog.id} className="catalog-stack__cover" src={catalog.cover} alt="" width={298} height={432} loading="lazy" style={idx(i)} />
-            ))}
-          </Link>
         </Reveal>
       </section>
 
       {/* 5 · Professionals: a large card per topic, stacked; the photo alternates sides (left, right, left, right); then a banner to get in touch */}
-      <section className="section section--dark pro" id="profis" aria-labelledby="pro-title">
+      <section className="section section--soft pro" id="profis" aria-labelledby="pro-title">
         <div className="container">
           <SplitHeading className="h2 pro__title" id="pro-title">{t('pro.title')}</SplitHeading>
           <Reveal as="p" kind="fade" className="pro__intro">{t('pro.text')}</Reveal>
@@ -268,8 +271,8 @@ export default async function Home() {
                         ))}
                       </ul>
                       {href.startsWith('#')
-                        ? <a className="btn btn--ghost-light btn--arrow pro-card__btn" href={href}>{cta}</a>
-                        : <Link className="btn btn--ghost-light btn--arrow pro-card__btn" href={href}>{cta}</Link>}
+                        ? <a className="btn btn--dark btn--arrow pro-card__btn" href={href}>{cta}</a>
+                        : <Link className="btn btn--dark btn--arrow pro-card__btn" href={href}>{cta}</Link>}
                     </div>
                   </Reveal>
                 </li>

@@ -29,7 +29,7 @@ export type FeatureIconName = keyof typeof PATHS;
 
 export function FeatureIcon({ name, className }: { name: FeatureIconName; className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+    <svg className={className} data-icon={name} viewBox="0 0 300 300" aria-hidden="true" focusable="false">
       <path d={PATHS[name]} fill="currentColor" />
     </svg>
   );

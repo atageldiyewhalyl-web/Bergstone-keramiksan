@@ -7,25 +7,17 @@ import { cx } from '@/lib/ui';
 
 const MegaContext = createContext<{ openId: string | null; setOpenId: Dispatch<SetStateAction<string | null>> } | null>(null);
 
-/** Sticky header: hides on scroll down, returns on scroll up (unless a mega menu is open). */
+/** Sticky header: remains visible while the page scrolls. */
 export function HeaderShell({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const megaOpen = useRef(false);
-
-  useEffect(() => { megaOpen.current = openId !== null; }, [openId]);
 
   useEffect(() => {
     const header = ref.current;
     if (!header) return;
-    let lastY = scrollY;
     let ticking = false;
     const update = () => {
-      const y = scrollY;
-      header.classList.toggle('is-scrolled', y > 50);
-      if (y > lastY + 4 && y > 420 && !megaOpen.current) header.classList.add('is-hidden');
-      else if (y < lastY - 4) header.classList.remove('is-hidden');
-      lastY = y;
+      header.classList.toggle('is-scrolled', scrollY > 50);
       ticking = false;
     };
     const onScroll = () => {
@@ -38,7 +30,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
 
   return (
     <MegaContext value={{ openId, setOpenId }}>
-      <header ref={ref} className="header" onFocus={() => ref.current?.classList.remove('is-hidden')}>
+      <header ref={ref} className="header">
         {children}
       </header>
     </MegaContext>

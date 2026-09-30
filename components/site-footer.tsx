@@ -1,23 +1,17 @@
 import { NavLink } from '@/components/header-client';
 import { Icon } from '@/components/icons';
-import { SplitHeading } from '@/components/motion';
 import { QuickMessage } from '@/components/quick-message';
 import { TourLink } from '@/components/tour-triggers';
 import { getT } from '@/lib/i18n/server';
 import { BRAND, CREDIT, SITE } from '@/lib/site';
 
-/* Footer: an invitation to the showroom over a thin line, then the brand with its socials, three link
-   columns and a contact column with a one-line WhatsApp message, then the legal line. */
+/* Footer: brand and socials, three link columns, a contact column with a one-line WhatsApp message,
+   then the legal line. */
 export async function SiteFooter() {
   const t = await getT();
   return (
     <footer className="footer" id="kontakt">
       <div className="container">
-        <div className="footer__cta">
-          <SplitHeading className="h2 footer__cta-title" id="footer-cta-title">{t('footer.ctaTitle')}</SplitHeading>
-          <a className="btn btn--gold" href={SITE.maps} target="_blank" rel="noopener"><Icon name="pin" /><span>{t('contact.route')}</span></a>
-        </div>
-
         <div className="footer__grid">
           <div className="footer__brand">
             <img className="footer__logo" src={BRAND.logo} alt="Bergstone Keramiksan" width={943} height={180} loading="lazy" />

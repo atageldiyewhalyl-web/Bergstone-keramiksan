@@ -46,7 +46,7 @@ export const en: Messages = {
   "cat.worktops": "Worktops & quartz",
   "cat.worktops.sub": "Cut to measure",
   "catalogs.download": "Download",
-  "catalogs.home.cta": "Download catalogues",
+  "catalogs.home.cta": "View all catalogues",
   "catalogs.home.text": "Tiles, quartz, Dexstone and Pamesa: browse our range at your leisure and download the catalogues as PDFs.",
   "catalogs.home.title": "Our catalogues",
   "catalogs.intro": "Browse at your leisure and simply send us your favourites on WhatsApp.",

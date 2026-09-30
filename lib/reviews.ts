@@ -2,7 +2,7 @@
    widget on keramiksan.de on 28 Sep 2026). Add new ones by hand, newest first. */
 
 /** Shown in the summary: the rating Google displays ("Ausgezeichnet", five stars) and the review count. */
-export const REVIEW_SUMMARY = { stars: 5, count: 26 };
+export const REVIEW_SUMMARY = { stars: 5, count: 47 };
 
 export interface Review {
   name: string;

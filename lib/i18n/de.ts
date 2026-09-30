@@ -44,7 +44,7 @@ export const de = {
   "cat.worktops": "Arbeitsplatten & Quarz",
   "cat.worktops.sub": "Zugeschnitten nach Maß",
   "catalogs.download": "Herunterladen",
-  "catalogs.home.cta": "Kataloge herunterladen",
+  "catalogs.home.cta": "Alle Kataloge ansehen",
   "catalogs.home.text": "Fliesen, Quarz, Dexstone und Pamesa: Blättern Sie in Ruhe durch unser Sortiment und laden Sie die Kataloge als PDF herunter.",
   "catalogs.home.title": "Unsere Kataloge",
   "catalogs.intro": "Stöbern Sie in Ruhe und schicken Sie uns Ihre Favoriten einfach per WhatsApp.",

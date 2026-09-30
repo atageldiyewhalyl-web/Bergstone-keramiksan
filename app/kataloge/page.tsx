@@ -18,7 +18,16 @@ export default async function CatalogsPage() {
 
   return (
     <main id="main">
-      <section className="page-hero" aria-labelledby="page-title">
+      <section className="page-hero page-hero--catalogs" aria-labelledby="page-title">
+        <img
+          className="catalogs-hero__bg"
+          src="/assets/img/catalogs/catalog-hero-pattern.jpg"
+          width={1672}
+          height={941}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+        />
         <div className="container">
           <nav className="crumbs" aria-label={t('crumb.label')}>
             <Link href="/">{t('crumb.home')}</Link><span aria-hidden="true">/</span><span aria-current="page">{t('nav.catalogs')}</span>
