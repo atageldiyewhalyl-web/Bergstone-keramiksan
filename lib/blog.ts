@@ -94,7 +94,7 @@ export const POSTS: Post[] = [
     de: {
       title: 'Quarz, Keramik oder Naturstein: Welche Arbeitsplatte passt zu Ihnen?',
       excerpt: 'Alle drei Materialien sind robust und schön, unterscheiden sich aber bei Hitze, Flecken, Pflege und Optik. Ein Überblick für Ihre Entscheidung.',
-      category: 'Küche',
+      category: 'Arbeitsplatten',
       alt: 'Muster von Quarz, Keramik und Naturstein nebeneinander auf einer Kücheninsel',
       body: [
         { p: 'Die Arbeitsplatte ist die am stärksten beanspruchte Fläche in der Küche. Geschnitten, abgestellt, verschüttet: Sie muss einiges aushalten und soll trotzdem über Jahre gut aussehen. In unserem Sortiment finden Sie Arbeitsplatten aus Quarz, Keramik und Naturstein. Welches Material zu Ihnen passt, hängt davon ab, wie Sie kochen und was Ihnen bei der Optik wichtig ist.' },
@@ -119,7 +119,7 @@ export const POSTS: Post[] = [
     en: {
       title: 'Quartz, ceramic or natural stone: which worktop suits you?',
       excerpt: 'All three materials are hard-wearing and beautiful, but they differ in heat resistance, stains, care and look. An overview to help you decide.',
-      category: 'Kitchen',
+      category: 'Worktops',
       alt: 'Quartz, ceramic and natural stone samples side by side on a kitchen island',
       body: [
         { p: 'The worktop is the hardest-working surface in the kitchen. Things are cut, put down and spilled on it: it has to take a lot and still look good for years. Our range includes worktops in quartz, ceramic and natural stone. Which material suits you depends on how you cook and what matters to you visually.' },
@@ -259,7 +259,7 @@ export const POSTS: Post[] = [
   {
     slug: 'fliesen-reinigen-und-pflegen',
     image: '/assets/img/blog/pflege.jpg',
-    href: '/reparaturen',
+    href: '/beratung',
     de: {
       title: 'Fliesen richtig reinigen und pflegen',
       excerpt: 'Mit dem richtigen Reiniger bleiben Fliesen, Fugen und Naturstein über Jahre schön. Was Sie im Alltag beachten sollten und was Sie besser vermeiden.',
@@ -339,7 +339,7 @@ export const POSTS: Post[] = [
         { h: 'Schon vorab umsehen' },
         { p: 'Wenn Sie möchten, sehen Sie sich schon vor Ihrem Besuch im 360°-Rundgang um und blättern in unseren Katalogen. So wissen Sie bereits, welche Bereiche Sie sich genauer anschauen wollen.' },
         { h: 'Nach der Beratung' },
-        { p: 'Wenn Sie sich entschieden haben, erhalten Sie ein Angebot für das Material. Auf Wunsch kommen wir zum Aufmaß zu Ihnen und übernehmen Lieferung und Verlegung, sodass Sie alles aus einer Hand bekommen.' },
+        { p: 'Wenn Sie sich entschieden haben, erhalten Sie ein Angebot für das Material. Fliesen verkaufen wir ohne Verlegeservice. Bei Küchenarbeitsplatten übernehmen wir auf Wunsch Aufmaß, Lieferung und Montage.' },
         { tip: 'Fotografieren Sie Ihre Favoriten im Showroom. So können Sie zu Hause in Ruhe vergleichen und die Bilder beim nächsten Gespräch zeigen.' },
       ],
       cta: 'Mehr zur Beratung',
@@ -366,7 +366,7 @@ export const POSTS: Post[] = [
         { h: 'Look around in advance' },
         { p: 'If you like, look around in the 360° tour and browse our catalogues before your visit. That way you already know which areas you want to take a closer look at.' },
         { h: 'After the consultation' },
-        { p: 'Once you have decided, you receive a quote for the material. On request we come to you to take measurements and handle delivery and installation, so you get everything from one team.' },
+        { p: 'Once you have decided, you receive a quote for the material. We sell tiles without a laying service. For kitchen worktops, we can measure, deliver and install on request.' },
         { tip: 'Take photos of your favourites in the showroom. That way you can compare them calmly at home and show the pictures at your next appointment.' },
       ],
       cta: 'More about our advice',

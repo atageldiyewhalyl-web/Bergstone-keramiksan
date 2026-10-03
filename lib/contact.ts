@@ -3,7 +3,7 @@ import type { ContactFormLabels } from '@/components/contact-form';
 import type { Translate } from './i18n';
 
 export const contactTopics = (t: Translate) => [
-  t('mega.showroomAdvice'), t('nav.tiles'), t('cat.worktops'), t('svc.planning'), t('cat.install'), t('svc.repairs'), t('contact.form.other'),
+  t('mega.showroomAdvice'), t('nav.tiles'), t('cat.worktops'), t('svc.planning'), t('cat.install'), t('contact.form.other'),
 ];
 
 export const contactFormLabels = (t: Translate): ContactFormLabels => ({

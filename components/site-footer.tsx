@@ -27,8 +27,7 @@ export async function SiteFooter() {
             <p className="footer__title" id="f-range">{t('footer.range')}</p>
             <ul>
               <li><NavLink href="/fliesen">{t('nav.tiles')}</NavLink></li>
-              <li><NavLink href="/#sortiment">{t('nav.kitchens')}</NavLink></li>
-              <li><NavLink href="/#sortiment">{t('cat.worktops')}</NavLink></li>
+              <li><NavLink href="/fliesen?art=kueche">{t('cat.worktops')}</NavLink></li>
               <li><NavLink href="/fliesen?art=steinplatten">{t('cat.slabs')}</NavLink></li>
               <li><NavLink href="/kataloge">{t('nav.catalogs')}</NavLink></li>
             </ul>
@@ -38,8 +37,7 @@ export async function SiteFooter() {
             <ul>
               <li><NavLink href="/beratung">{t('svc.consult')}</NavLink></li>
               <li><NavLink href="/planung-aufmass">{t('svc.planning')}</NavLink></li>
-              <li><NavLink href="/verlegung-montage">{t('svc.delivery')}</NavLink></li>
-              <li><NavLink href="/reparaturen">{t('svc.repairs')}</NavLink></li>
+              <li><NavLink href="/arbeitsplatten-montage">{t('svc.delivery')}</NavLink></li>
               <li><TourLink>{t('svc.tour')}</TourLink></li>
             </ul>
           </nav>

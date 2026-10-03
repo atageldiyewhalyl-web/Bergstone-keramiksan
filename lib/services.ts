@@ -6,7 +6,7 @@ import type { IconName } from '@/components/icons';
 import type { MessageKey } from './i18n';
 import type { WaTopic } from './whatsapp';
 
-export type ServiceKey = 'beratung' | 'planung' | 'verlegung' | 'reparaturen';
+export type ServiceKey = 'beratung' | 'planung' | 'verlegung';
 
 export interface Service {
   slug: string;
@@ -40,19 +40,21 @@ export const SERVICES: Service[] = [
     band: { href: '/fliesen?art=grossformate', icon: 'grid', cta: 'sp.planung.b.cta', media: { src: '/assets/img/svc/band-planung.jpg', width: 1400, height: 1050 } },
   },
   {
-    slug: 'verlegung-montage', key: 'verlegung', label: 'cat.install', wa: 'install', image: '/assets/img/svc/verlegung.jpg',
-    icons: ['floor', 'sink', 'truck', 'europe'],
-    band: { href: '/#bewertungen', icon: 'next', cta: 'sp.verlegung.b.cta', media: { src: '/assets/img/svc/band-verlegung.jpg', width: 1400, height: 1050 } },
-  },
-  {
-    slug: 'reparaturen', key: 'reparaturen', label: 'svc.repairs', wa: 'repair', image: '/assets/img/svc/reparaturen.jpg',
-    icons: ['tiles', 'bucket', 'tools', 'camera'],
-    // A wall of swatches from the catalogue
-    band: { href: '/fliesen', icon: 'grid', cta: 'sp.reparaturen.b.cta', media: { src: '/assets/img/svc/band-reparaturen.jpg', width: 1400, height: 1050 } },
+    slug: 'arbeitsplatten-montage', key: 'verlegung', label: 'cat.install', wa: 'install', image: '/assets/img/advice/montage.jpg',
+    icons: ['measure', 'tools', 'truck', 'handshake'],
+    band: { href: '/#bewertungen', icon: 'next', cta: 'sp.verlegung.b.cta', media: { src: '/assets/img/categories/arbeitsplatten.jpg', width: 960, height: 720 } },
   },
 ];
 
 export const getService = (slug: string) => SERVICES.find((service) => service.slug === slug);
 
 /** Photo for step `n` (1–4) of a service's process, square. */
-export const stepPhoto = (key: ServiceKey, n: number) => `/assets/img/svc/steps/${key}-${n}.jpg`;
+const WORKTOP_STEP_PHOTOS = [
+  '/assets/img/svc/steps/planung-1.jpg',
+  '/assets/img/svc/steps/planung-2.jpg',
+  '/assets/img/advice/montage.jpg',
+  '/assets/img/categories/arbeitsplatten.jpg',
+] as const;
+
+export const stepPhoto = (key: ServiceKey, n: number) =>
+  key === 'verlegung' ? WORKTOP_STEP_PHOTOS[n - 1] : `/assets/img/svc/steps/${key}-${n}.jpg`;

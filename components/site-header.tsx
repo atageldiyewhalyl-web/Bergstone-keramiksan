@@ -10,9 +10,9 @@ import { SERVICES } from '@/lib/services';
 import { stagger } from '@/lib/ui';
 
 /** Inside of a service photo button: the picture with its name and an arrow on it. */
-const megaCard = (img: string, label: string) => (
+const megaCard = (img: string, label: string, src = `/assets/img/mega/${img}.jpg`) => (
   <>
-    <span className="media"><img src={`/assets/img/mega/${img}.jpg`} alt="" width={640} height={480} loading="lazy" /></span>
+    <span className="media"><img src={src} alt="" width={640} height={480} loading="lazy" /></span>
     <span className="mega-card__label"><span>{label}</span><Icon name="arrow" /></span>
   </>
 );
@@ -53,8 +53,7 @@ export async function SiteHeader() {
                 <ul>
                   <li style={tiles()}><NavLink href="/beratung">{t('mega.showroomAdvice')}</NavLink></li>
                   <li style={tiles()}><NavLink href="/planung-aufmass">{t('svc.planning')}</NavLink></li>
-                  <li style={tiles()}><NavLink href="/verlegung-montage">{t('cat.install')}</NavLink></li>
-                  <li style={tiles()}><NavLink href="/reparaturen">{t('svc.repairs')}</NavLink></li>
+                  <li style={tiles()}><NavLink href="/arbeitsplatten-montage">{t('cat.install')}</NavLink></li>
                 </ul>
               </div>
               <div className="mega__col">
@@ -83,8 +82,7 @@ export async function SiteHeader() {
               <ul className="mega-cards">
                 <li style={services()}><NavLink className="mega-card" href="/beratung">{megaCard('beratung', t('svc.consult'))}</NavLink></li>
                 <li style={services()}><NavLink className="mega-card" href="/planung-aufmass">{megaCard('planung', t('svc.planning'))}</NavLink></li>
-                <li style={services()}><NavLink className="mega-card" href="/verlegung-montage">{megaCard('verlegung', t('svc.delivery'))}</NavLink></li>
-                <li style={services()}><NavLink className="mega-card" href="/reparaturen">{megaCard('reparaturen', t('svc.repairs'))}</NavLink></li>
+                <li style={services()}><NavLink className="mega-card" href="/arbeitsplatten-montage">{megaCard('verlegung', t('svc.delivery'), '/assets/img/advice/montage.jpg')}</NavLink></li>
                 <li style={services()}><TourLink className="mega-card">{megaCard('showroom-360', t('svc.tour'))}</TourLink></li>
               </ul>
             </MegaItem>

@@ -2,8 +2,8 @@ import type { MessageKey, Translate } from './i18n';
 import { SITE } from './site';
 
 export type WaTopic =
-  | 'general' | 'consult' | 'kitchen' | 'worktop' | 'product' | 'stone'
-  | 'pro' | 'planning' | 'delivery' | 'install' | 'repair' | 'catalog';
+  | 'general' | 'consult' | 'worktop' | 'product' | 'stone'
+  | 'pro' | 'planning' | 'delivery' | 'install' | 'catalog';
 
 type WaKey = Extract<MessageKey, `wa.${string}`>;
 

@@ -40,13 +40,12 @@ const CATEGORIES: ({ label: MessageKey; sub: MessageKey; photo: Photo } & ({ hre
   { label: 'cat.floor', sub: 'cat.floor.sub', href: '/fliesen?art=bodenfliesen', photo: room('bodenfliesen') },
   { label: 'cat.large', sub: 'cat.large.sub', href: '/fliesen?art=grossformate', photo: room('grossformate') },
   { label: 'cat.slabs', sub: 'cat.slabs.sub', href: '/fliesen?art=steinplatten', photo: room('steinplatten') },
-  { label: 'cat.kitchens', sub: 'cat.kitchens.sub', wa: 'kitchen', photo: room('kuechen') },
   { label: 'cat.worktops', sub: 'cat.worktops.sub', href: '/fliesen?art=kueche', photo: room('arbeitsplatten') },
-  { label: 'cat.install', sub: 'cat.install.sub', href: '/verlegung-montage', photo: room('verlegung') },
+  { label: 'cat.install', sub: 'cat.install.sub', href: '/arbeitsplatten-montage', photo: room('arbeitsplatten') },
 ];
 
-/* An icon per line of the showroom list: tiles, large formats, kitchens, worktops */
-const SHOWROOM_ICONS: TileFilter[] = ['alle', 'grossformate', 'kueche', 'steinplatten'];
+/* An icon per line of the showroom list: tiles, large formats and worktops */
+const SHOWROOM_ICONS: TileFilter[] = ['alle', 'grossformate', 'kueche'];
 
 /* Photos for the "well advised" cards under the showroom (AI-generated, public/assets/img/advice) */
 const advice = (name: string) => photo(`/assets/img/advice/${name}.jpg`);
@@ -56,7 +55,7 @@ const advice = (name: string) => photo(`/assets/img/advice/${name}.jpg`);
 const PRO_CARDS: { n: 1 | 2 | 3 | 4; photo: Photo; icons: readonly [FeatureIconName, FeatureIconName, FeatureIconName]; href: string; link: MessageKey }[] = [
   { n: 1, photo: photo('/assets/img/pro/auswahl.jpg'), icons: ['tiles', 'samples', 'pin'], href: '/kataloge', link: 'conf.catalogs.link' },
   { n: 2, photo: photo('/assets/img/pro/planung.jpg'), icons: ['swatches', 'measure', 'blueprint'], href: '/planung-aufmass', link: 'svcp.more' },
-  { n: 3, photo: photo('/assets/img/pro/montage.jpg'), icons: ['truck', 'tools', 'europe'], href: '/verlegung-montage', link: 'svcp.more' },
+  { n: 3, photo: photo('/assets/img/advice/montage.jpg'), icons: ['truck', 'tools', 'europe'], href: '/arbeitsplatten-montage', link: 'svcp.more' },
   { n: 4, photo: photo('/assets/img/pro/kommunikation.jpg'), icons: ['language', 'phone', 'handshake'], href: '#anfrage', link: 'contact.form.title' },
 ];
 const PRO_POINTS = ['b1', 'b2', 'b3'] as const;
@@ -211,7 +210,7 @@ export default async function Home() {
               </Link>
             </li>
             <li style={conf()}>
-              <Link className="conf-card" href="/verlegung-montage">
+              <Link className="conf-card" href="/arbeitsplatten-montage">
                 <span className="media media--2x3"><Img photo={advice('montage')} /></span>
                 <div className="conf-card__body">
                   <h3 className="conf-card__title">{t('svc.delivery')}</h3>

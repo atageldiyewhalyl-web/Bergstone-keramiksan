@@ -38,8 +38,7 @@ export async function SiteDrawers() {
                 <ul>
                   <li style={menu()}><NavLink href="/beratung">{t('mega.showroomAdvice')}</NavLink></li>
                   <li style={menu()}><NavLink href="/planung-aufmass">{t('svc.planning')}</NavLink></li>
-                  <li style={menu()}><NavLink href="/verlegung-montage">{t('cat.install')}</NavLink></li>
-                  <li style={menu()}><NavLink href="/reparaturen">{t('svc.repairs')}</NavLink></li>
+                  <li style={menu()}><NavLink href="/arbeitsplatten-montage">{t('cat.install')}</NavLink></li>
                 </ul>
               </li>
               <li style={menu()}><NavLink href="/kataloge">{t('nav.catalogs')}</NavLink></li>
