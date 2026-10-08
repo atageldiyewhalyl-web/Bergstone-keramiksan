@@ -5,7 +5,7 @@ import { Reveal, SplitHeading } from '@/components/motion';
 import { WaLink } from '@/components/wa-link';
 import { fill } from '@/lib/i18n';
 import { getT } from '@/lib/i18n/server';
-import { CATALOGS, catalogDownload, catalogFileName } from '@/lib/site';
+import { CATALOGS, catalogDownload, catalogFileName, catalogView } from '@/lib/site';
 import { idx } from '@/lib/ui';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +42,7 @@ export default async function CatalogsPage() {
         <Reveal as="ul" kind="items" className="container catalog-grid">
           {CATALOGS.map((catalog, i) => (
             <li key={catalog.id} className="catalog-card" style={idx(i)}>
-              <a className="catalog-card__cover" href={catalogDownload(catalog)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+              <a className="catalog-card__cover" href={catalogView(catalog)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
                 <img src={catalog.cover} alt="" width={298} height={432} loading="lazy" />
               </a>
               <h2 className="catalog-card__title">{t(catalog.title)}</h2>
@@ -51,7 +51,7 @@ export default async function CatalogsPage() {
                 <a className="btn btn--dark" href={catalogDownload(catalog)} download={catalogFileName(catalog)}>
                   <Icon name="download" /><span>{t('catalogs.download')}</span>
                 </a>
-                <a className="link" href={catalogDownload(catalog)} target="_blank" rel="noopener">{t('catalogs.view')}</a>
+                <a className="link" href={catalogView(catalog)} target="_blank" rel="noopener">{t('catalogs.view')}</a>
               </div>
             </li>
           ))}

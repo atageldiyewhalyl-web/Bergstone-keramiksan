@@ -15,7 +15,7 @@ import { TourProvider } from '@/components/tour-triggers';
 import { WaLink } from '@/components/wa-link';
 import { clientMessages } from '@/lib/i18n';
 import { getLang, getT } from '@/lib/i18n/server';
-import { UPLOADS } from '@/lib/site';
+import { CATALOG_ASSET_ORIGIN } from '@/lib/site';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font-figtree' });   // latin-ext: "DANIŞMANLIK"
@@ -35,7 +35,7 @@ const BOOT_SCRIPT = "document.documentElement.classList.add('js');setTimeout(fun
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const lang = await getLang();
   const t = await getT();
-  preconnect(new URL(UPLOADS).origin);
+  preconnect(CATALOG_ASSET_ORIGIN);
 
   return (
     <html lang={lang} className={`${figtree.variable} ${fraunces.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>

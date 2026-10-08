@@ -16,19 +16,21 @@ export const SITE = {
   tiktok: 'https://www.tiktok.com/@keramik.san',
 };
 
-// Photos and catalogues still live on the current site (keramiksan.de)
-export const UPLOADS = 'https://keramiksan.de/wp-content/uploads/';
+/** Public Vercel Blob origin used for the large catalogue PDFs. */
+export const CATALOG_ASSET_ORIGIN = 'https://nlcdtay48r41zfhs.public.blob.vercel-storage.com';
 
-/** The catalogues on /kataloge. `file` lives in keramiksan.de/wp-content/uploads; `mb` is its size. */
+/** The catalogues on /kataloge. `mb` is the rounded file size shown in the UI. */
 export const CATALOGS = [
-  { id: 'fliesen', title: 'cat.pdf.tiles', file: '2024/11/KERAMIKSAN-FLIESEN-KATALOG.pdf', mb: 26, cover: '/assets/img/catalogs/fliesen.jpg' },
-  { id: 'quarz', title: 'cat.pdf.quartz', file: '2024/11/KERAMIKSAN-QUARTZ-CATALOG.pdf', mb: 64, cover: '/assets/img/catalogs/quarz.jpg' },
-  { id: 'dexstone', title: 'cat.pdf.dexstone', file: '2025/02/Dex_Stone_Katalog_30kasim_revize-2.pdf', mb: 97, cover: '/assets/img/catalogs/dexstone.jpg' },
-  { id: 'pamesa', title: 'cat.pdf.pamesa', file: '2025/02/Pamesa-Genel-2025-1.pdf', mb: 70, cover: '/assets/img/catalogs/pamesa.jpg' },
-] as const satisfies readonly { id: string; title: MessageKey; file: string; mb: number; cover: string }[];
+  { id: 'fliesen', title: 'cat.pdf.tiles', url: `${CATALOG_ASSET_ORIGIN}/catalogs/Bergstone-Keramiksan-fliesen-Katalog.pdf`, mb: 26, cover: '/assets/img/catalogs/fliesen.jpg' },
+  { id: 'quarz', title: 'cat.pdf.quartz', url: `${CATALOG_ASSET_ORIGIN}/catalogs/Bergstone-Keramiksan-quarz-Katalog.pdf`, mb: 64, cover: '/assets/img/catalogs/quarz.jpg' },
+  { id: 'dexstone', title: 'cat.pdf.dexstone', url: `${CATALOG_ASSET_ORIGIN}/catalogs/Bergstone-Keramiksan-dexstone-Katalog.pdf`, mb: 97, cover: '/assets/img/catalogs/dexstone.jpg' },
+  { id: 'pamesa', title: 'cat.pdf.pamesa', url: `${CATALOG_ASSET_ORIGIN}/catalogs/Bergstone-Keramiksan-pamesa-Katalog.pdf`, mb: 70, cover: '/assets/img/catalogs/pamesa.jpg' },
+] as const satisfies readonly { id: string; title: MessageKey; url: string; mb: number; cover: string }[];
 export type Catalog = (typeof CATALOGS)[number];
-/** Same-origin path (rewritten to keramiksan.de in next.config.ts), so `download` works. */
-export const catalogDownload = (catalog: Catalog) => `/downloads/${catalog.file}`;
+/** Inline URL for opening a PDF in the browser. */
+export const catalogView = (catalog: Catalog) => catalog.url;
+/** Vercel Blob's `download=1` response sets Content-Disposition to attachment. */
+export const catalogDownload = (catalog: Catalog) => `${catalog.url}?download=1`;
 /** File name the browser saves the PDF under. */
 export const catalogFileName = (catalog: Catalog) => `Bergstone-Keramiksan-${catalog.id}-Katalog.pdf`;
 
