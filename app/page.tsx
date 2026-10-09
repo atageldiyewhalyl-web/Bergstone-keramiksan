@@ -41,7 +41,6 @@ const CATEGORIES: ({ label: MessageKey; sub: MessageKey; photo: Photo } & ({ hre
   { label: 'cat.large', sub: 'cat.large.sub', href: '/fliesen?art=grossformate', photo: room('grossformate') },
   { label: 'cat.slabs', sub: 'cat.slabs.sub', href: '/fliesen?art=steinplatten', photo: room('steinplatten') },
   { label: 'cat.worktops', sub: 'cat.worktops.sub', href: '/fliesen?art=kueche', photo: room('arbeitsplatten') },
-  { label: 'cat.install', sub: 'cat.install.sub', href: '/arbeitsplatten-montage', photo: room('arbeitsplatten') },
 ];
 
 /* An icon per line of the showroom list: tiles, large formats and worktops */
