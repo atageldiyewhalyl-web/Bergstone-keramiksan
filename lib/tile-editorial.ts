@@ -94,6 +94,32 @@ const FINISH_EFFECT: Record<Finish, LocalText> = {
   polished: ['Die polierte Oberfläche bringt Farbe und Zeichnung klar zur Geltung.', 'The polished surface brings colour and pattern clearly to the fore.'],
 };
 
+const LOOK_PLANNING: Record<TileLook, LocalText> = {
+  marble: ['Die Marmoroptik eignet sich als prägende Fläche und braucht keine zusätzliche, unruhige Dekoration.', 'The marble look works well as a defining surface and needs no additional busy decoration.'],
+  concrete: ['Die Betonoptik schafft einen ruhigen, architektonischen Hintergrund für Holz, Metall und klare Möbelformen.', 'The concrete look creates a calm architectural backdrop for wood, metal and clean-lined furniture.'],
+  onyx: ['Die Onyxoptik lebt von räumlicher Tiefe und kommt auf großzügigen, gut beleuchteten Flächen besonders klar zur Geltung.', 'The onyx look draws on visual depth and reads especially clearly across generous, well-lit surfaces.'],
+  stone: ['Die Natursteinoptik bringt mineralische Bewegung in den Raum, ohne die Pflegeanforderungen eines echten Steinblocks zu behaupten.', 'The natural-stone look brings mineral movement into the room without claiming the care properties of a solid natural stone.'],
+  wood: ['Die Holzoptik bringt Wärme und eine längs gerichtete Bewegung in die Gestaltung. Die Ausrichtung sollte vor der Verlegung festgelegt werden.', 'The wood look adds warmth and directional movement. Its orientation should be decided before installation.'],
+  structured: ['Die Strukturoptik verändert sich mit Blickwinkel und Lichteinfall. Eine Musterfläche hilft, Relief und Schattenwirkung realistisch einzuschätzen.', 'The textured look changes with viewing angle and light. A sample area helps assess relief and shadow realistically.'],
+  minimal: ['Die reduzierte Optik unterstützt ruhige Flächen und lässt Materialwechsel, Möbel und Architektur stärker in den Vordergrund treten.', 'The minimal look supports calm surfaces and gives material changes, furniture and architecture more emphasis.'],
+};
+
+const FINISH_PLANNING: Record<Finish, LocalText> = {
+  matt: ['Mattes Finish verteilt Licht gleichmäßiger und zeigt weniger Spiegelung. Farbe und Haptik sollten trotzdem am Originalmuster geprüft werden.', 'A matt finish distributes light more evenly and shows fewer reflections. Colour and feel should still be checked on the original sample.'],
+  glossy: ['Glänzendes Finish reagiert sichtbar auf Fenster, Leuchten und den Betrachtungswinkel. Im Showroom lässt sich diese Spiegelwirkung besser beurteilen als am Bildschirm.', 'A glossy finish responds visibly to windows, lighting and viewing angle. Its reflections are easier to judge in the showroom than on screen.'],
+  highgloss: ['Hochglanz verstärkt Kontraste und Spiegelungen deutlich. Für die Planung ist deshalb entscheidend, das Muster unter einer ähnlichen Beleuchtung wie im Projekt zu sehen.', 'High gloss strongly increases contrast and reflections. It is therefore important to view the sample under lighting similar to the project.'],
+  carving: ['Das Carving-Finish verbindet sichtbare Zeichnung und fühlbare Struktur. Relief, Reinigung und gewünschter Einsatzbereich sollten am Muster und im aktuellen Datenblatt geprüft werden.', 'The carving finish combines visible pattern and tactile structure. Relief, cleaning and the intended use should be checked on the sample and current data sheet.'],
+  polished: ['Eine polierte Oberfläche verstärkt Farbe und Zeichnung. Spiegelung, Pflege und Einsatzbereich sollten vor der Entscheidung am Originalmaterial geprüft werden.', 'A polished surface strengthens colour and pattern. Reflection, care and intended use should be checked on the original material before choosing.'],
+};
+
+const FINISH_LABELS: Record<Finish, LocalText> = {
+  matt: ['Matt', 'Matt'],
+  glossy: ['Glänzend', 'Glossy'],
+  highgloss: ['Hochglanz', 'High gloss'],
+  carving: ['Carving-Finish', 'Carving finish'],
+  polished: ['Poliert', 'Polished'],
+};
+
 function local(text: LocalText, lang: Lang) {
   return text[lang === 'de' ? 0 : 1];
 }
@@ -110,10 +136,13 @@ export function tileEditorial(tile: Tile, lang: Lang) {
   const movement = local(profile.movement, lang);
   const look = local(LOOK_LABELS[profile.look], lang);
   const finishEffect = local(FINISH_EFFECT[tile.finish], lang);
+  const lookPlanning = local(LOOK_PLANNING[profile.look], lang);
+  const finishPlanning = local(FINISH_PLANNING[tile.finish], lang);
+  const finishLabel = local(FINISH_LABELS[tile.finish], lang);
   const size = tileSize(tile);
   const description = lang === 'de'
-    ? `${tile.name} verbindet ${palette} mit ${movement}. ${finishEffect}`
-    : `${tile.name} combines ${palette} with ${movement}. ${finishEffect}`;
+    ? `Die Farbwelt von ${tile.name} ist von ${palette} geprägt. Das Dekor zeigt ${movement}. ${finishEffect}`
+    : `${tile.name} is defined by ${palette}. Its design shows ${movement}. ${finishEffect}`;
   const formatNote = lang === 'de'
     ? `${size} gibt der Gestaltung einen großzügigen Maßstab und reduziert den sichtbaren Fugenanteil.`
     : `${size} gives the design a generous scale and reduces the visible share of joints.`;
@@ -124,6 +153,12 @@ export function tileEditorial(tile: Tile, lang: Lang) {
     : (lang === 'de'
       ? 'Die ruhige Zeichnung ist für eine bewusst reduzierte Flächenwirkung angelegt.'
       : 'The calm design is intended for a deliberately minimal surface effect.');
+  const combinationNote = lang === 'de'
+    ? `${lookPlanning} Die Farbwelt „${palette}“ lässt sich tonal fortführen oder als Kontrast zu ruhigen, einfarbigen Materialien einsetzen.`
+    : `${lookPlanning} The “${palette}” colour palette can be continued tonally or contrasted with calm, plain materials.`;
+  const technicalNote = lang === 'de'
+    ? `Der vorliegende Katalog bestätigt für ${tile.name} das Format ${size}, die Oberfläche ${finishLabel} und ${tile.faces ? `${tile.faces} Motivvarianten` : 'eine reduzierte Zeichnung'}. Angaben zu Rutschhemmung, Frostbeständigkeit, Stärke und Rektifizierung sind dort nicht ausgewiesen und müssen für das konkrete Projekt separat bestätigt werden.`
+    : `The supplied catalogue confirms ${size}, the ${finishLabel} finish and ${tile.faces ? `${tile.faces} pattern variations` : 'a minimal design'} for ${tile.name}. Slip resistance, frost resistance, thickness and rectification are not listed there and must be confirmed separately for the specific project.`;
 
   return {
     ...profile,
@@ -133,6 +168,9 @@ export function tileEditorial(tile: Tile, lang: Lang) {
     description,
     formatNote,
     variationNote,
+    combinationNote,
+    finishPlanning,
+    technicalNote,
     scene: tileScene(tile),
   };
 }

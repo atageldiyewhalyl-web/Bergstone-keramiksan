@@ -114,7 +114,7 @@ export default async function TilePage(props: PageProps<'/fliesen/[tile]'>) {
               <div className="tile-character__copy">
                 <p className="eyebrow"><span>{t('tilep.characterEyebrow')}</span></p>
                 <SplitHeading className="h2" id="tile-character-title">{t('tilep.character')}</SplitHeading>
-                <p className="tile-character__lead">{editorial.description}</p>
+                <p className="tile-character__lead">{editorial.combinationNote}</p>
                 <p>{editorial.formatNote}</p>
                 <p>{editorial.variationNote}</p>
                 <p className="tile-character__note">{t('tilep.note')}</p>
@@ -140,6 +140,39 @@ export default async function TilePage(props: PageProps<'/fliesen/[tile]'>) {
                 {tile.faces ? <div className="tile-profile__fact"><dt>{t('tilep.faces')}</dt><dd>{tile.faces}</dd></div> : null}
                 <div className="tile-profile__fact tile-profile__fact--source"><dt>{t('tilep.material')}</dt><dd>{t('tilep.materialCeramic')}</dd><small>{fill(t('tilep.catalogSource'), { page: editorial.catalogPage })}</small></div>
               </dl>
+            </div>
+          </section>
+
+          <section className="section tile-guidance" aria-labelledby="tile-guidance-title">
+            <div className="container">
+              <div className="tile-guidance__head">
+                <p className="eyebrow"><span>{t('tilep.planningEyebrow')}</span></p>
+                <SplitHeading className="h2" id="tile-guidance-title">{fill(t('tilep.planningTitle'), { name: tile.name })}</SplitHeading>
+              </div>
+              <div className="tile-guidance__grid">
+                <article className="tile-guidance__item">
+                  <h3>{t('tilep.combineTitle')}</h3>
+                  <p>{editorial.combinationNote}</p>
+                </article>
+                <article className="tile-guidance__item">
+                  <h3>{t('tilep.lightTitle')}</h3>
+                  <p>{editorial.finishPlanning}</p>
+                </article>
+                <article className="tile-guidance__item tile-guidance__item--wide">
+                  <h3>{t('tilep.verifyTitle')}</h3>
+                  <p>{editorial.technicalNote}</p>
+                  <Link href="/beratung" className="text-link">{t('tilep.planLink')} <span aria-hidden="true">→</span></Link>
+                </article>
+                <aside className="tile-guidance__checklist" aria-labelledby="tile-check-title">
+                  <h3 id="tile-check-title">{t('tilep.checkTitle')}</h3>
+                  <ul>
+                    <li>{t('tilep.check1')}</li>
+                    <li>{t('tilep.check2')}</li>
+                    <li>{t('tilep.check3')}</li>
+                    <li>{t('tilep.check4')}</li>
+                  </ul>
+                </aside>
+              </div>
             </div>
           </section>
 
