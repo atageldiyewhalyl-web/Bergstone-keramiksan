@@ -7,11 +7,12 @@ import { TileListing, TileListingFromUrl, type TileListingProps } from '@/compon
 import { TilesHeroMedia, TilesHeroMediaFromUrl } from '@/components/tiles-hero';
 import { WaLink } from '@/components/wa-link';
 import { getT } from '@/lib/i18n/server';
+import { pageMetadata } from '@/lib/seo';
 import { FILTER_LABELS, TILE_FILTERS } from '@/lib/tiles';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t('tiles.meta.title'), description: t('tiles.meta.desc') };
+  return pageMetadata({ title: t('tiles.meta.title'), description: t('tiles.meta.desc'), path: '/fliesen' });
 }
 
 export default async function TilesPage() {

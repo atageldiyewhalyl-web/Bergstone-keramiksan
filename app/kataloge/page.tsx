@@ -1,20 +1,23 @@
 import type { Metadata } from 'next';
+import { preconnect } from 'react-dom';
 import { Icon } from '@/components/icons';
 import { Link } from '@/components/link';
 import { Reveal, SplitHeading } from '@/components/motion';
 import { WaLink } from '@/components/wa-link';
 import { fill } from '@/lib/i18n';
 import { getT } from '@/lib/i18n/server';
-import { CATALOGS, catalogDownload, catalogFileName, catalogView } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
+import { CATALOGS, CATALOG_ASSET_ORIGIN, catalogDownload, catalogFileName, catalogView } from '@/lib/site';
 import { idx } from '@/lib/ui';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t('catalogs.meta.title'), description: t('catalogs.meta.desc') };
+  return pageMetadata({ title: t('catalogs.meta.title'), description: t('catalogs.meta.desc'), path: '/kataloge' });
 }
 
 export default async function CatalogsPage() {
   const t = await getT();
+  preconnect(CATALOG_ASSET_ORIGIN);
 
   return (
     <main id="main">

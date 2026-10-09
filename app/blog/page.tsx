@@ -4,11 +4,12 @@ import { Reveal, SplitHeading } from '@/components/motion';
 import { PostCard } from '@/components/post-card';
 import { POSTS } from '@/lib/blog';
 import { getLang, getT } from '@/lib/i18n/server';
+import { pageMetadata } from '@/lib/seo';
 import { idx } from '@/lib/ui';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t('blog.meta.title'), description: t('blog.meta.desc') };
+  return pageMetadata({ title: t('blog.meta.title'), description: t('blog.meta.desc'), path: '/blog' });
 }
 
 export default async function BlogPage() {

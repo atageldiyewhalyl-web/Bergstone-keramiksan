@@ -2,11 +2,17 @@ import type { Metadata } from 'next';
 import { Link } from '@/components/link';
 import { SplitHeading } from '@/components/motion';
 import { getT } from '@/lib/i18n/server';
+import { pageMetadata } from '@/lib/seo';
 import { COMPANY, SITE } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: `${t('footer.privacy')} | ${SITE.name}` };
+  return pageMetadata({
+    title: `${t('footer.privacy')} | ${SITE.name}`,
+    description: `Datenschutzhinweise für die Website von ${SITE.name}.`,
+    path: '/datenschutz',
+    index: false,
+  });
 }
 
 /* Privacy policy. It describes what this site actually does: no cookies, no analytics, self-hosted

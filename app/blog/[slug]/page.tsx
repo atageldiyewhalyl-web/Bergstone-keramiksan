@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Icon } from '@/components/icons';
+import { JsonLd } from '@/components/json-ld';
 import { Link } from '@/components/link';
 import { Reveal, SplitHeading } from '@/components/motion';
 import { PostCard, PostMeta } from '@/components/post-card';
 import { POSTS, postBySlug, readingMinutes, type Block } from '@/lib/blog';
 import { getLang, getT } from '@/lib/i18n/server';
-import { SITE } from '@/lib/site';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { idx } from '@/lib/ui';
 
 // Only the posts in lib/blog.ts exist; anything else is a 404
@@ -22,10 +23,44 @@ async function load(props: PageProps<'/blog/[slug]'>) {
   return post;
 }
 
+const SEO_TITLES: Record<string, { de: string; en: string }> = {
+  'grossformatige-fliesen': {
+    de: 'Großformatige Fliesen richtig planen | Keramiksan',
+    en: 'Planning large-format tiles | Keramiksan',
+  },
+  'arbeitsplatten-quarz-keramik-naturstein': {
+    de: 'Arbeitsplatte: Quarz, Keramik oder Naturstein? | Keramiksan',
+    en: 'Quartz, ceramic or stone worktops? | Keramiksan',
+  },
+  'fliesen-oberflaechen-matt-glaenzend': {
+    de: 'Fliesenoberflächen im Vergleich | Keramiksan',
+    en: 'Tile finishes compared | Keramiksan',
+  },
+  'badfliesen-auswaehlen': {
+    de: 'Badfliesen richtig auswählen | Keramiksan',
+    en: 'How to choose bathroom tiles | Keramiksan',
+  },
+  'fliesen-reinigen-und-pflegen': {
+    de: 'Fliesen reinigen & pflegen | Keramiksan',
+    en: 'Cleaning and caring for tiles | Keramiksan',
+  },
+  'showroom-besuch-vorbereiten': {
+    de: 'Showroom-Besuch vorbereiten | Keramiksan',
+    en: 'Preparing for a showroom visit | Keramiksan',
+  },
+};
+
 export async function generateMetadata(props: PageProps<'/blog/[slug]'>): Promise<Metadata> {
   const post = await load(props);
-  const copy = post[await getLang()];
-  return { title: `${copy.title} | ${SITE.name}`, description: copy.excerpt };
+  const lang = await getLang();
+  const copy = post[lang];
+  return pageMetadata({
+    title: SEO_TITLES[post.slug]?.[lang] ?? copy.title,
+    description: copy.excerpt,
+    path: `/blog/${post.slug}`,
+    image: post.image,
+    type: 'article',
+  });
 }
 
 function Body({ blocks, tipLabel }: { blocks: Block[]; tipLabel: string }) {
@@ -51,6 +86,11 @@ export default async function PostPage(props: PageProps<'/blog/[slug]'>) {
 
   return (
     <main id="main">
+      <JsonLd data={breadcrumbSchema([
+        { name: t('crumb.home'), path: '/' },
+        { name: t('nav.blog'), path: '/blog' },
+        { name: copy.title, path: `/blog/${post.slug}` },
+      ])} />
       <article aria-labelledby="page-title">
         <header className="post-hero">
           <div className="container post-hero__inner">

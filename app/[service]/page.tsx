@@ -4,12 +4,14 @@ import type { ReactNode } from 'react';
 import { Faq } from '@/components/faq';
 import { FeatureIcon } from '@/components/feature-icon';
 import { Icon } from '@/components/icons';
+import { JsonLd } from '@/components/json-ld';
 import { Link } from '@/components/link';
 import { Reveal, SplitHeading } from '@/components/motion';
 import { TourLink } from '@/components/tour-triggers';
 import { WaLink } from '@/components/wa-link';
 import { getT } from '@/lib/i18n/server';
 import { REVIEW_SUMMARY } from '@/lib/reviews';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { SERVICES, getService, stepPhoto, type Service } from '@/lib/services';
 import { SITE } from '@/lib/site';
 import { idx } from '@/lib/ui';
@@ -28,9 +30,9 @@ async function load(props: PageProps<'/[service]'>) {
 }
 
 export async function generateMetadata(props: PageProps<'/[service]'>): Promise<Metadata> {
-  const { key } = await load(props);
+  const { key, slug } = await load(props);
   const t = await getT();
-  return { title: t(`sp.${key}.meta.title`), description: t(`sp.${key}.meta.desc`) };
+  return pageMetadata({ title: t(`sp.${key}.meta.title`), description: t(`sp.${key}.meta.desc`), path: `/${slug}` });
 }
 
 const NUMBERS = [1, 2, 3, 4] as const;
@@ -67,6 +69,10 @@ export default async function ServicePage(props: PageProps<'/[service]'>) {
 
   return (
     <main id="main" className="svc-page">
+      <JsonLd data={breadcrumbSchema([
+        { name: t('crumb.home'), path: '/' },
+        { name: t(service.label), path: `/${service.slug}` },
+      ])} />
       {/* Hero: the copy on a white panel beside the photo */}
       <section className="svc-hero" aria-labelledby="page-title">
         <figure className="svc-hero__media">

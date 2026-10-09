@@ -36,13 +36,11 @@ export function TileListing({ filter, labels, filterLabel, empty }: TileListingP
   const shown = useRef<TileFilter | null>(null);
   const [compact, setCompact] = useState(false);
 
-  let visible = 0;
-  const cards: ReactNode[] = [];
-  for (const tile of TILES) {
-    const show = matchesFilter(tile, filter);
-    cards.push(<ProductCard key={tile.id} tile={tile} hidden={!show} style={show ? idx(Math.min(visible, 11)) : undefined} />);
-    if (show) visible++;
-  }
+  const matching = TILES.filter((tile) => matchesFilter(tile, filter));
+  const visible = matching.length;
+  const cards: ReactNode[] = matching.map((tile, index) => (
+    <ProductCard key={tile.id} tile={tile} style={idx(Math.min(index, 11))} />
+  ));
 
   // Restage the entrance: newly shown tiles rise in with a stagger
   useLayoutEffect(() => {

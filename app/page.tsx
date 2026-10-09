@@ -82,8 +82,8 @@ export default async function Home() {
   const t = await getT();
   const lang = await getLang();
   const month = new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric' });
-  preload('/assets/img/hero/home.jpg', { as: 'image', media: '(min-width: 700px)', fetchPriority: 'high' });
-  preload('/assets/img/hero/home-mobile.jpg', { as: 'image', media: '(max-width: 699px)', fetchPriority: 'high' });
+  preload('/assets/img/hero/home.webp', { as: 'image', media: '(min-width: 700px)', fetchPriority: 'high', type: 'image/webp' });
+  preload('/assets/img/hero/home-mobile.webp', { as: 'image', media: '(max-width: 699px)', fetchPriority: 'high', type: 'image/webp' });
   const conf = stagger();
 
   return (

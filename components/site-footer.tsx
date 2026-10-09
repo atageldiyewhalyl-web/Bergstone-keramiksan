@@ -14,7 +14,7 @@ export async function SiteFooter() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <img className="footer__logo" src={BRAND.logo} alt="Bergstone Keramiksan" width={943} height={180} loading="lazy" />
+            <img className="footer__logo" src={BRAND.logo} alt="Bergstone Keramiksan" width={500} height={95} loading="lazy" />
             <p className="footer__about">{t('footer.about')}</p>
             <ul className="footer__socials" aria-label={t('footer.follow')}>
               <li><a href={SITE.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a></li>

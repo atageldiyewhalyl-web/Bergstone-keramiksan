@@ -2,11 +2,17 @@ import type { Metadata } from 'next';
 import { Link } from '@/components/link';
 import { SplitHeading } from '@/components/motion';
 import { getT } from '@/lib/i18n/server';
+import { pageMetadata } from '@/lib/seo';
 import { COMPANY, SITE } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: `${t('footer.imprint')} | ${SITE.name}` };
+  return pageMetadata({
+    title: `${t('footer.imprint')} | ${SITE.name}`,
+    description: `Impressum und Anbieterkennzeichnung von ${SITE.name}.`,
+    path: '/impressum',
+    index: false,
+  });
 }
 
 /** Legal notice (§ 5 DDG). The text is German in every language version. */

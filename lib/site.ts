@@ -53,9 +53,9 @@ export const CREDIT = {
 };
 
 export const BRAND = {
-  logo: '/assets/img/brand/logo-horizontal.png',
+  logo: '/assets/img/brand/logo-horizontal.webp',
   /** The same with the BK mark at 76 %, for the header bar */
-  logoHeader: '/assets/img/brand/logo-header.png',
+  logoHeader: '/assets/img/brand/logo-header.webp',
   mark: '/assets/img/brand/logo-mark.png',
 };
 

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Fraunces } from 'next/font/google';
-import { preconnect } from 'react-dom';
 import { ContactCta } from '@/components/contact-cta';
 import { DevBar } from '@/components/dev-bar';
 import { DialogProvider } from '@/components/dialogs';
 import { I18nProvider } from '@/components/i18n';
 import { Icon, Sprite } from '@/components/icons';
+import { JsonLd } from '@/components/json-ld';
 import { Boot } from '@/components/motion';
 import { SiteDrawers } from '@/components/site-drawers';
 import { SiteFooter } from '@/components/site-footer';
@@ -15,7 +15,7 @@ import { TourProvider } from '@/components/tour-triggers';
 import { WaLink } from '@/components/wa-link';
 import { clientMessages } from '@/lib/i18n';
 import { getLang, getT } from '@/lib/i18n/server';
-import { CATALOG_ASSET_ORIGIN } from '@/lib/site';
+import { pageMetadata, SITE_ORIGIN } from '@/lib/seo';
 import './globals.css';
 
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font-figtree' });   // latin-ext: "DANIŞMANLIK"
@@ -23,7 +23,10 @@ const fraunces = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axe
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t('meta.title'), description: t('meta.description') };
+  return {
+    metadataBase: new URL(SITE_ORIGIN),
+    ...pageMetadata({ title: t('meta.title'), description: t('meta.description'), path: '/' }),
+  };
 }
 
 export const viewport: Viewport = { themeColor: '#fbf9f5' };
@@ -35,12 +38,19 @@ const BOOT_SCRIPT = "document.documentElement.classList.add('js');setTimeout(fun
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const lang = await getLang();
   const t = await getT();
-  preconnect(CATALOG_ASSET_ORIGIN);
 
   return (
     <html lang={lang} className={`${figtree.variable} ${fraunces.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${SITE_ORIGIN}/#website`,
+          url: SITE_ORIGIN,
+          name: 'Bergstone Keramiksan',
+          inLanguage: 'de-DE',
+        }} />
       </head>
       <body id="top">
         <I18nProvider lang={lang} messages={clientMessages(lang)}>

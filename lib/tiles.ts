@@ -112,7 +112,9 @@ export const tilePhoto = (img: string) => `/assets/img/tiles/${img}.jpg`;
 export const tileSize = (tile: Tile) => (tile.size ? `${tile.size[0]} × ${tile.size[1]} cm` : '');
 export const isWorktop = (tile: Tile) => tile.kinds.includes('kueche');
 export const tileHref = (tile: Tile) => `/fliesen/${tile.id}`;
-export const matchesFilter = (tile: Tile, filter: TileFilter) => filter === 'alle' || tile.kinds.includes(filter);
+/** The main /fliesen HTML stays focused on tiles; provisional worktops remain available via their filter. */
+export const matchesFilter = (tile: Tile, filter: TileFilter) =>
+  filter === 'alle' ? !isWorktop(tile) : tile.kinds.includes(filter);
 export const parseFilter = (value: string | null): TileFilter => TILE_FILTERS.find((f) => f === value) ?? 'alle';
 
 /** Tiles to suggest next to one: the same series first (shared first word, e.g. "Ashwin"), then same finish and format. */

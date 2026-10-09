@@ -1459,8 +1459,8 @@ dialog.is-open .drawer__body > ul > li, dialog.is-open .menu-list li { opacity: 
 .js [data-reveal="media"] .media-text__copy > :not(.h2) { opacity: 0; transition: opacity .2s ease .3s; }
 .js [data-reveal="media"].is-in .media-text__media, .js [data-reveal="media"].is-in .media-text__copy > * { opacity: 1; }
 
-/* Hero: banner fades in, then headline lines, then copy + actions */
-.js [data-hero] .hero__media, .js [data-hero]::after { opacity: 0; transition: opacity .25s ease; }
+/* Keep the LCP image visible immediately; only the tint and copy wait for the entrance animation. */
+.js [data-hero]::after { opacity: 0; transition: opacity .25s ease; }
 .js [data-hero] .hero__tags, .js [data-hero] .hero__text, .js [data-hero] .hero__actions {
   opacity: 0; transform: translateY(12px);
   transition: opacity .5s ease, transform .6s var(--ease);
@@ -1469,7 +1469,7 @@ dialog.is-open .drawer__body > ul > li, dialog.is-open .menu-list li { opacity: 
 .js [data-hero] .hero__tags { transition-delay: .15s; }
 .js [data-hero] .hero__text { transition-delay: .55s; }
 .js [data-hero] .hero__actions { transition-delay: .65s; }
-.js [data-hero].is-in .hero__media, .js [data-hero].is-in::after { opacity: 1; }
+.js [data-hero].is-in::after { opacity: 1; }
 .js [data-hero].is-in .hero__tags, .js [data-hero].is-in .hero__text, .js [data-hero].is-in .hero__actions { opacity: 1; transform: none; }
 
 /* Hero → live 360°: copy and tint step aside, the poster pushes in while the tour loads underneath,

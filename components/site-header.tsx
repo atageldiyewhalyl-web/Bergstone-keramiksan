@@ -31,7 +31,7 @@ export async function SiteHeader() {
         </DialogTrigger>
 
         <Link className="header__logo" href="/">
-          <img src={BRAND.logoHeader} alt="Bergstone Keramiksan" width={838} height={180} />
+          <img src={BRAND.logoHeader} alt="Bergstone Keramiksan" width={500} height={107} />
         </Link>
 
         <nav className="header__nav" aria-label={t('a11y.nav')}>

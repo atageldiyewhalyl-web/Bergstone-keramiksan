@@ -8,12 +8,13 @@ import { TourLink } from '@/components/tour-triggers';
 import { WaLink } from '@/components/wa-link';
 import { contactFormLabels, contactTopics } from '@/lib/contact';
 import { getT } from '@/lib/i18n/server';
+import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import { idx } from '@/lib/ui';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t('contact.meta.title'), description: t('contact.meta.desc') };
+  return pageMetadata({ title: t('contact.meta.title'), description: t('contact.meta.desc'), path: '/kontakt' });
 }
 
 export default async function ContactPage() {

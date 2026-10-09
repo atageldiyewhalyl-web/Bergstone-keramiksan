@@ -8,6 +8,7 @@ import { ProductCard } from '@/components/product-card';
 import { WaLink } from '@/components/wa-link';
 import { fill } from '@/lib/i18n';
 import { getT } from '@/lib/i18n/server';
+import { pageMetadata } from '@/lib/seo';
 import { FILTER_LABELS, TILES, isWorktop, similarTiles, tileById, tilePhoto, tileSize } from '@/lib/tiles';
 import { idx } from '@/lib/ui';
 
@@ -29,10 +30,13 @@ export async function generateMetadata(props: PageProps<'/fliesen/[tile]'>): Pro
   const t = await getT();
   const vars = { name: tile.name, size: tileSize(tile), finish: t(`finish.${tile.finish}`) };
   const stone = isWorktop(tile);
-  return {
+  return pageMetadata({
     title: fill(t(stone ? 'tilep.meta.titleStone' : 'tilep.meta.title'), vars),
     description: fill(t(stone ? 'tilep.meta.descStone' : 'tilep.meta.desc'), vars),
-  };
+    path: `/fliesen/${tile.id}`,
+    image: tilePhoto(tile.img),
+    index: false,
+  });
 }
 
 export default async function TilePage(props: PageProps<'/fliesen/[tile]'>) {

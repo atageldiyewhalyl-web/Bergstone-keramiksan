@@ -26,7 +26,7 @@ export async function SiteDrawers() {
         <div className="drawer__scrim" data-close />
         <div className="drawer__panel" data-panel>
           <div className="drawer__head">
-            <img className="drawer__logo" src={BRAND.logo} alt="Bergstone Keramiksan" width={943} height={180} />
+            <img className="drawer__logo" src={BRAND.logo} alt="Bergstone Keramiksan" width={500} height={95} />
             <CloseButton t={t} />
           </div>
           <nav className="drawer__body">

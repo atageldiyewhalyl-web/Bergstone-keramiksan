@@ -278,7 +278,9 @@ export function HeroTour({ alt, children }: { alt: string; children: ReactNode }
       <section ref={hero} className={classes} data-hero aria-labelledby="hero-title">
         <div className="hero__media">
           <picture>
+            <source media="(max-width: 699px)" srcSet="/assets/img/hero/home-mobile.webp" type="image/webp" width={1040} height={780} />
             <source media="(max-width: 699px)" srcSet="/assets/img/hero/home-mobile.jpg" width={1040} height={780} />
+            <source srcSet="/assets/img/hero/home.webp" type="image/webp" width={2560} height={1440} />
             <img ref={poster} src="/assets/img/hero/home.jpg" width={2560} height={1440} fetchPriority="high" alt={alt} />
           </picture>
         </div>
