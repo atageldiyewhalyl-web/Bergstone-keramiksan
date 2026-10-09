@@ -10,6 +10,8 @@ import { pageMetadata } from '@/lib/seo';
 import { CATALOGS, CATALOG_ASSET_ORIGIN, catalogDownload, catalogFileName, catalogView } from '@/lib/site';
 import { idx } from '@/lib/ui';
 
+const ALAPLANA_CATALOG_URL = 'https://nuevaalaplana.es/products/?lang=en#family=3&format=0&caracteristica=0&soluciontecnica=0&serie=0';
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata({ title: t('catalogs.meta.title'), description: t('catalogs.meta.desc'), path: '/kataloge' });
@@ -58,6 +60,18 @@ export default async function CatalogsPage() {
               </div>
             </li>
           ))}
+          <li className="catalog-card catalog-card--external" style={idx(CATALOGS.length)}>
+            <a className="catalog-card__cover catalog-card__cover--brand" href={ALAPLANA_CATALOG_URL} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+              <img className="catalog-card__brand-logo" src="/assets/img/catalogs/alaplana.svg" alt="" width={466} height={135} loading="lazy" />
+            </a>
+            <h2 className="catalog-card__title">{t('catalogs.alaplana.title')}</h2>
+            <p className="catalog-card__meta">{t('catalogs.alaplana.meta')}</p>
+            <div className="catalog-card__actions">
+              <a className="btn btn--dark" href={ALAPLANA_CATALOG_URL} target="_blank" rel="noopener noreferrer">
+                <span>{t('catalogs.alaplana.cta')}</span>
+              </a>
+            </div>
+          </li>
         </Reveal>
         <div className="container catalogs__help">
           <p>{t('catalogs.intro')}</p>
