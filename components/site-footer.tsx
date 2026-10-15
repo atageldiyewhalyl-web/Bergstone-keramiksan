@@ -1,4 +1,5 @@
 import { NavLink } from '@/components/header-client';
+import { ConsentSettingsButton } from '@/components/consent-manager';
 import { Icon } from '@/components/icons';
 import { QuickMessage } from '@/components/quick-message';
 import { TourLink } from '@/components/tour-triggers';
@@ -76,6 +77,7 @@ export async function SiteFooter() {
         <ul>
           <li><NavLink href="/impressum">{t('footer.imprint')}</NavLink></li>
           <li><NavLink href="/datenschutz">{t('footer.privacy')}</NavLink></li>
+          <li><ConsentSettingsButton /></li>
         </ul>
       </div>
     </footer>

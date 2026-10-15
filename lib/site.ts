@@ -36,7 +36,7 @@ export const catalogFileName = (catalog: Catalog) => `Bergstone-Keramiksan-${cat
 
 /** Legal details for the legal notice and the privacy policy, as in the legal notice on keramiksan.de. */
 export const COMPANY = {
-  name: 'Keramiksan GmbH',
+  name: 'Bergstone Keramiksan GmbH',
   street: 'Notwendestraße 2',
   city: '67071 Ludwigshafen',
   representative: 'Asiye Boztas',

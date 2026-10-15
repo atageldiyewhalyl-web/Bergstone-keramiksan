@@ -21,7 +21,7 @@ export function translator(lang: Lang): Translate {
 
 /* Strings Client Components build at runtime (WhatsApp starters, tile cards and listing, 360° tour).
    Everything else is rendered on the server and never shipped as a dictionary. */
-const CLIENT_PREFIXES = ['wa.', 'finish.', 'tile.', 'tiles.count', 'tour.', 'pano.', 'room.'] as const;
+const CLIENT_PREFIXES = ['a11y.', 'wa.', 'finish.', 'tile.', 'tiles.count', 'tour.', 'pano.', 'room.', 'consent.'] as const;
 export type ClientKey = Extract<MessageKey, `${(typeof CLIENT_PREFIXES)[number]}${string}`>;
 export type ClientMessages = Record<ClientKey, string>;
 
