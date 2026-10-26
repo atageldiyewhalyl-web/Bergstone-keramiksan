@@ -39,7 +39,7 @@ export const COMPANY = {
   name: 'Bergstone Keramiksan GmbH',
   street: 'Notwendestraße 2',
   city: '67071 Ludwigshafen',
-  representative: 'Asiye Boztas',
+  representative: 'Firat Berke Durak',
   court: 'Amtsgericht Ludwigshafen',
   register: 'HRB 68610',
   vatId: 'DE 339001287',
