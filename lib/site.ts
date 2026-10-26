@@ -34,14 +34,14 @@ export const catalogDownload = (catalog: Catalog) => `${catalog.url}?download=1`
 /** File name the browser saves the PDF under. */
 export const catalogFileName = (catalog: Catalog) => `Bergstone-Keramiksan-${catalog.id}-Katalog.pdf`;
 
-/** Legal details for the legal notice and the privacy policy, as in the legal notice on keramiksan.de. */
+/** Legal details from the Gewerbeanmeldung issued by the City of Mannheim on 23 July 2026. */
 export const COMPANY = {
-  name: 'Bergstone Keramiksan GmbH',
-  street: 'Notwendestraße 2',
-  city: '67071 Ludwigshafen',
+  name: 'Berg Stone Keramiksan GmbH',
+  street: 'Turbinenstraße 8–10',
+  city: '68309 Mannheim',
   representative: 'Firat Berke Durak',
-  court: 'Amtsgericht Ludwigshafen',
-  register: 'HRB 68610',
+  court: 'Amtsgericht Mannheim',
+  register: 'HRB 756729',
   vatId: 'DE 339001287',
 };
 

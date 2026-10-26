@@ -4,7 +4,7 @@ import { Icon } from '@/components/icons';
 import { QuickMessage } from '@/components/quick-message';
 import { TourLink } from '@/components/tour-triggers';
 import { getT } from '@/lib/i18n/server';
-import { BRAND, CREDIT, SITE } from '@/lib/site';
+import { BRAND, COMPANY, CREDIT, SITE } from '@/lib/site';
 
 /* Footer: brand and socials, three link columns, a contact column with a one-line WhatsApp message,
    then the legal line. */
@@ -69,7 +69,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="container footer__bottom">
-        <p>© 2026 Bergstone Keramiksan GmbH</p>
+        <p>© 2026 {COMPANY.name}</p>
         <p className="footer__credit" lang="en">
           {CREDIT.label}{' '}
           <a href={CREDIT.url} target="_blank" rel="noopener noreferrer">{CREDIT.name}<span className="visually-hidden"> {t('a11y.newTab')}</span></a>
