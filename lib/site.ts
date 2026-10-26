@@ -42,7 +42,7 @@ export const COMPANY = {
   representative: 'Firat Berke Durak',
   court: 'Amtsgericht Mannheim',
   register: 'HRB 756729',
-  vatId: 'DE 339001287',
+  vatId: 'DE460271944',
 };
 
 /** Agency credit in the footer, in English on every language version. */
